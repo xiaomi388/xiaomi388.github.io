@@ -40,15 +40,6 @@ export default function Nav({ kind, lang, t }) {
           <li className="navigation-item">
             <Link
               className="navigation-link"
-              aria-current={kind === 'sandboxes' ? 'page' : undefined}
-              to={`/${lang}/sandboxes`}
-            >
-              {t.nav.sandboxes}
-            </Link>
-          </li>
-          <li className="navigation-item">
-            <Link
-              className="navigation-link"
               aria-current={kind === 'about' ? 'page' : undefined}
               to={`/${lang}/about`}
             >
