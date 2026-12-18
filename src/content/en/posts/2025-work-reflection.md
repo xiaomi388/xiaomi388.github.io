@@ -1,5 +1,5 @@
 +++
-title      = "Reflections on Recent Projects"
+title      = "Reflections on Recent Projects (2025)"
 date       = 2025-09-07T14:10:00
 tags       = []
 series     = []
