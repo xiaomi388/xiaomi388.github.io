@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Routes, Route, Navigate, useParams } from 'react-router-dom';
 import { UI } from './i18n/ui.js';
 import { SANDBOXES } from './i18n/sandboxes.js';
-import { getPost, getAbout } from './lib/posts.js';
+import { getPost, getAbout, getThoughts } from './lib/posts.js';
 import Nav from './components/Nav.jsx';
 import Footer from './components/Footer.jsx';
 import HeroPage from './pages/HeroPage.jsx';
@@ -10,6 +10,7 @@ import PostsPage from './pages/PostsPage.jsx';
 import PostPage from './pages/PostPage.jsx';
 import SandboxesPage from './pages/SandboxesPage.jsx';
 import AboutPage from './pages/AboutPage.jsx';
+import ThoughtsPage from './pages/ThoughtsPage.jsx';
 import SandboxPage from './pages/SandboxPage.jsx';
 
 const LANGS = ['en', 'zh'];
@@ -43,6 +44,7 @@ function Page({ kind, theme, setTheme }) {
       : kind === 'post' ? getPost(lang, slug)?.title
       : kind === 'tag' ? tag.charAt(0).toUpperCase() + tag.slice(1)
       : kind === 'about' ? getAbout(lang)?.title
+      : kind === 'thoughts' ? getThoughts(lang)?.title
       : kind === 'sandboxes' ? t.heading
       : kind === 'sandbox' ? SANDBOXES.find((s) => s.id === id)?.[lang]?.title
       : null;
@@ -94,10 +96,17 @@ function Page({ kind, theme, setTheme }) {
           <SandboxesPage lang={lang} t={t} sandboxes={SANDBOXES} />
         )}
         {kind === 'about' && <AboutPage lang={lang} />}
+        {kind === 'thoughts' && <ThoughtsPage lang={lang} />}
       </main>
       <Footer t={t} />
     </div>
   );
+}
+
+function ThoughtsRedirect() {
+  const { lang } = useParams();
+  const targetLang = LANGS.includes(lang) ? lang : DEFAULT_LANG;
+  return <Navigate to={`/${targetLang}/thoughts`} replace />;
 }
 
 export default function App() {
@@ -119,9 +128,11 @@ export default function App() {
       <Route path="/" element={<Navigate to={`/${DEFAULT_LANG}`} replace />} />
       <Route path="/:lang" element={page('home')} />
       <Route path="/:lang/posts" element={page('posts')} />
+      <Route path="/:lang/posts/micro-blog-2025" element={<ThoughtsRedirect />} />
       <Route path="/:lang/posts/:slug" element={page('post')} />
       <Route path="/:lang/tags/:tag" element={page('tag')} />
       <Route path="/:lang/sandboxes" element={page('sandboxes')} />
+      <Route path="/:lang/thoughts" element={page('thoughts')} />
       <Route path="/:lang/about" element={page('about')} />
       <Route path="/:lang/s/:id" element={page('sandbox')} />
       <Route path="*" element={<Navigate to={`/${DEFAULT_LANG}`} replace />} />

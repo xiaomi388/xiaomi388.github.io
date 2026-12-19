@@ -12,6 +12,11 @@ const aboutFiles = import.meta.glob('../content/*/about.md', {
   query: '?raw',
   import: 'default',
 });
+const thoughtsFiles = import.meta.glob('../content/*/thoughts.md', {
+  eager: true,
+  query: '?raw',
+  import: 'default',
+});
 
 function load(files, pattern) {
   const out = [];
@@ -37,6 +42,7 @@ const all = load(postFiles, /content\/(\w+)\/posts\/(.+)\.md$/).sort((a, b) =>
   b.date.localeCompare(a.date)
 );
 const abouts = load(aboutFiles, /content\/(\w+)\/(about)\.md$/);
+const thoughts = load(thoughtsFiles, /content\/(\w+)\/(thoughts)\.md$/);
 
 export function getPosts(lang, tag) {
   const posts = all.filter((p) => p.lang === lang);
@@ -54,6 +60,10 @@ export function hasTranslation(lang, slug) {
 
 export function getAbout(lang) {
   return abouts.find((p) => p.lang === lang) ?? null;
+}
+
+export function getThoughts(lang) {
+  return thoughts.find((p) => p.lang === lang) ?? null;
 }
 
 export function renderPost(post) {

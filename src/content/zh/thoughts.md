@@ -1,10 +1,8 @@
 +++
-title      = "日常随想 - 2025"
-date       = 2025-09-07T14:10:00
-tags       = []
-series     = []
-draft      = false
-lastmod    = 2025-09-08T14:10:00
+date    = '2025-09-07T14:10:00'
+lastmod = '2025-10-02T00:00:00'
+draft   = false
+title   = '随想'
 +++
 
 ### 2025-10-02

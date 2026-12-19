@@ -1,7 +1,7 @@
 export const UI = {
   en: {
     siteTitle: 'Yufan Chen',
-    nav: { blog: 'Blog', sandboxes: 'Sandboxes', about: 'About' },
+    nav: { blog: 'Blog', thoughts: 'Thoughts', sandboxes: 'Sandboxes', about: 'About' },
     lang: '中文',
     heading: 'Sandboxes',
     postsHeading: 'Posts',
@@ -13,7 +13,7 @@ export const UI = {
   },
   zh: {
     siteTitle: 'Yufan Chen',
-    nav: { blog: '博客', sandboxes: '沙盒', about: '关于' },
+    nav: { blog: '博客', thoughts: '随想', sandboxes: '沙盒', about: '关于' },
     lang: 'English',
     heading: '全部沙盒',
     postsHeading: '全部文章',
