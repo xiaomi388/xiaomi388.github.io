@@ -1,9 +1,13 @@
 +++
 date    = '2025-09-07T14:10:00'
-lastmod = '2025-10-02T00:00:00'
+lastmod = '2026-12-22T00:00:00'
 draft   = false
 title   = 'Thoughts'
 +++
+
+### 2026-12-22
+
+Many people now think UIs and dashboards have lost their value since AI can just handle the work. It struck me today that the value of a UI may never have been just about getting things done faster, but about helping people build an understanding of complex systems. Even if AI can run an entire complex workflow end to end, someone unfamiliar with the domain will struggle to form a big-picture view through chat alone, or even know where to drill down to inspect a specific setting or status. As execution itself gets cheaper, translating black-box workflows into interfaces that humans can understand, observe, and control may be where the future value of engineers and AI builders lies.
 
 ### 2025-10-02
 
