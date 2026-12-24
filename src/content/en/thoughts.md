@@ -1,9 +1,13 @@
 +++
 date    = '2025-09-07T14:10:00'
-lastmod = '2026-12-22T00:00:00'
+lastmod = '2026-12-24T00:00:00'
 draft   = false
 title   = 'Thoughts'
 +++
+
+### 2026-12-24
+
+Putting productivity and career gains aside, one big reason I love AI is that things I never had the time to learn or build now feel possible. It acts like a personal butler and private coach rolled into one, tailoring study and life plans to me while nudging and encouraging me along the way, which makes the feedback loop of picking up a new skill far more rewarding. I hope society eventually reaches a point where people can focus on what they genuinely enjoy and pour their energy into creating, instead of draining themselves just to make a living.
 
 ### 2026-12-22
 
